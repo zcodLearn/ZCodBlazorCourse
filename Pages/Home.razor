@@ -1,7 +1,57 @@
 ﻿@page "/"
-
+@inject IJSRuntime js
+@inject JSObject myJs
 <PageTitle>Home</PageTitle>
 
 <h1>Hello, world!</h1>
 
 Welcome to your new app.
+
+<button type="button" class="btn btn-primary" @onclick="RunJS">
+    Run JS
+</button>
+
+<button type="button" class="btn btn-primary" @onclick="RunJS2">
+    Run JS 2
+</button>
+
+<button type="button" class="btn btn-primary" @onclick="RunJS3">
+    Run JS 3
+</button>
+
+@code {
+    public string UserName { get; set; }
+    protected override async Task OnInitializedAsync()
+    {
+        // await js.InvokeVoidAsync("RunJS" , "alireza");
+        // var result = await js.InvokeAsync<string>("Sum" , 1,2);
+
+        await base.OnInitializedAsync();
+    }
+    private async Task RunJS()
+    {
+        await js.InvokeVoidAsync("GetData");
+    }
+    private async Task RunJS2()
+    {
+        var myRef = DotNetObjectReference.Create(this);
+        await js.InvokeVoidAsync("GetData2", myRef);
+    }
+    private async Task RunJS3()
+    {
+       var result = await myJs.GetMyName("alireza");
+       Console.WriteLine(result);
+    }
+
+    [JSInvokable]
+    public static void GetDataFromJS(string name)
+    {
+        // UserName = name;
+    }
+
+    [JSInvokable]
+    public void GetDataFromJS2(string name)
+    {
+        UserName = name;
+    }
+}

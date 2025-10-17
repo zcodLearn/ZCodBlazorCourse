@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.JSInterop;
 
 namespace ZCodBlazorCourse
 {
@@ -12,7 +13,7 @@ namespace ZCodBlazorCourse
             builder.RootComponents.Add<HeadOutlet>("head::after");
 
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
-
+            builder.Services.AddScoped(p => new JSObject(builder.Services.BuildServiceProvider().GetRequiredService<IJSRuntime>()));
             await builder.Build().RunAsync();
         }
     }
